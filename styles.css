@@ -1,0 +1,435 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+}
+
+.password-shield-card {
+    background: rgba(30, 41, 59, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Header */
+.header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.shield-icon {
+    font-size: 60px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6, #3b82f6);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.4));
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.header h1 {
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 50%, #ffffff 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3))
+            drop-shadow(0 4px 8px rgba(59, 130, 246, 0.2));
+    letter-spacing: -0.5px;
+    animation: textShimmer 4s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 15px;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Password Input */
+.password-input-container {
+    margin-bottom: 25px;
+}
+
+.input-group {
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(59, 130, 246, 0.3);
+}
+
+.input-group-text {
+    background: transparent;
+    border: none;
+    color: #3b82f6;
+    font-size: 20px;
+}
+
+.form-control {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 15px 10px;
+}
+
+.form-control::placeholder {
+    color: #64748b;
+}
+
+.form-control:focus {
+    background: transparent;
+    box-shadow: none;
+    color: #ffffff;
+}
+
+.toggle-password {
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: #60a5fa;
+}
+
+/* Strength Indicator */
+.strength-indicator {
+    margin-bottom: 25px;
+}
+
+.strength-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.strength-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.strength-bar-container {
+    flex: 1;
+}
+
+.strength-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.strength-labels .label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.strength-bar {
+    display: flex;
+    gap: 4px;
+}
+
+.strength-segment {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: #2d3748;
+    transition: all 0.3s ease;
+}
+
+.strength-segment.active1 {
+    background: #ef4444;
+}
+
+.strength-segment.active2 {
+    background: #f97316;
+}
+
+.strength-segment.active3 {
+    background: #eab308;
+}
+
+.strength-segment.active4 {
+    background: #84cc16;
+}
+
+.strength-segment.active5 {
+    background: #10b981;
+}
+
+.strength-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+    justify-content: flex-end;
+}
+
+.strength-text span {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.strength-text i {
+    color: #10b981;
+    font-size: 18px;
+    display: none;
+}
+
+.strength-text i.show {
+    display: inline-block;
+}
+
+/* Security Checklist and Password Score Container */
+.checklist-score-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+/* Security Checklist */
+.security-checklist {
+    flex: 1;
+}
+
+.checklist-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    color: #64748b;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.checklist-item i {
+    color: #2d3748;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.checklist-item.met {
+    color: #10b981;
+}
+
+.checklist-item.met i {
+    color: #10b981;
+}
+
+/* Password Score */
+.password-score {
+    flex: 1;
+    text-align: center;
+}
+
+.score-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.score-circle {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+}
+
+.score-circle svg {
+    transform: rotate(-90deg);
+    width: 100px;
+    height: 100px;
+}
+
+.score-circle #scoreCircle {
+    transition: stroke-dashoffset 0.5s ease;
+    stroke-linecap: round;
+}
+
+.score-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.score-value {
+    display: block;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.score-label {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.btn-generate,
+.btn-copy {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.btn-generate {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
+}
+
+.btn-generate:hover {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-copy {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    border: 2px solid #10b981;
+}
+
+.btn-copy:hover {
+    background: rgba(16, 185, 129, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-generate i,
+.btn-copy i {
+    font-size: 18px;
+}
+
+/* Tip Section */
+.tip-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 10px;
+    border-left: 4px solid #3b82f6;
+}
+
+.tip-icon {
+    color: #3b82f6;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.tip-text {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .password-shield-card {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .shield-icon {
+        font-size: 40px;
+    }
+
+    .strength-labels .label {
+        font-size: 10px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .checklist-score-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .strength-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .strength-text {
+        justify-content: flex-start;
+    }
+}
